@@ -3,10 +3,18 @@ package functions
 import (
 	"fmt"
 	"log"
+	"os"
 	"strings"
 )
 
-func ProcessAscii(content, fileType string) {
+func ProcessAscii(content, fontType, fileName string) {
+	file := ""
+	if fileName != "" {
+		f, _ := os.Create("myfile.txt")
+		defer f.Close()
+		file = fileName
+	}
+
 	content = strings.ReplaceAll(content, `\r`, "")
 	content = strings.ReplaceAll(content, `\n`, "\n")
 	content = strings.ReplaceAll(content, `\t`, "")
@@ -26,7 +34,11 @@ func ProcessAscii(content, fileType string) {
 	if onlyNewlines {
 		newlineCount := strings.Count(content, "\n")
 		for i := 0; i < newlineCount; i++ {
-			fmt.Println()
+			if file != "" {
+				fileWriter(file, "\n")
+			} else {
+				fmt.Println()
+			}
 		}
 		return
 	}
@@ -37,7 +49,11 @@ func ProcessAscii(content, fileType string) {
 		arr := []rune(line)
 
 		if len(arr) == 0 {
-			fmt.Println()
+			if file != "" {
+				fileWriter(file, "\n")
+			} else {
+				fmt.Println()
+			}
 			continue
 		}
 
@@ -54,14 +70,23 @@ func ProcessAscii(content, fileType string) {
 
 		allChars := make([][]string, len(arr))
 		for i := 0; i < len(posStart); i++ {
-			allChars[i] = FileOpener(fileType+".txt", posStart[i], posEnd[i])
+			allChars[i] = FileOpener(fontType+".txt", posStart[i], posEnd[i])
 		}
 
 		for row := 0; row < 8; row++ {
 			for _, charArt := range allChars {
-				fmt.Print(charArt[row])
+				if file != "" {
+					fileWriter(file, charArt[row])
+				} else {
+					fmt.Print(charArt[row])
+				}
+
 			}
-			fmt.Println()
+			if file != "" {
+				fileWriter(file, "\n")
+			} else {
+				fmt.Println()
+			}
 		}
 	}
 }

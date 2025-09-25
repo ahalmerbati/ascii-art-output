@@ -19,5 +19,5 @@ func HandleArgs(args []string) {
 		}
 	}
 
-	ProcessAscii(args[0], fontType)
+	ProcessAscii(args[0], args[1], args[2])
 }
