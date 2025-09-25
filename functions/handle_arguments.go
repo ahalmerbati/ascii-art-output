@@ -6,19 +6,17 @@ import (
 )
 
 func HandleArgs(args []string) {
-	if len(args) > 2 || len(args) < 1 {
-		log.Fatal("\n\nUsage: go run . [STRING] [BANNER]\n\nEX: go run . something standard")
+	if len(args) > 3 || len(args) < 1 {
+		log.Fatal("\n\nUsage: go run . [OPTION] [STRING] [BANNER]\n\nEX: go run . --output=<fileName.txt> something standard")
 	}
 
-	fontType := ""
+	fontType := "standard"
 
 	if len(args) == 2 {
 		fontType = strings.ToLower(args[1])
 		if !(fontType == "standard" || fontType == "thinkertoy" || fontType == "shadow") {
-			log.Fatal("\n\nUsage: go run . [STRING] [BANNER]\n\nEX: go run . something standard")
+			log.Fatal("\n\nUsage: go run . [OPTION] [STRING] [BANNER]\n\nEX: go run . --output=<fileName.txt> something standard")
 		}
-	} else {
-		fontType = "standard"
 	}
 
 	ProcessAscii(args[0], fontType)
