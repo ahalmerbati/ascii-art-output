@@ -10,7 +10,10 @@ import (
 func ProcessAscii(content, fontType, fileName string) {
 	file := ""
 	if fileName != "" {
-		f, _ := os.Create("myfile.txt")
+		f, err := os.Create(fileName)
+		if err != nil {
+			log.Fatal("Error: could not creat output file")
+		}
 		defer f.Close()
 		file = fileName
 	}
