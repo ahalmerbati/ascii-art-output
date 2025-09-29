@@ -15,7 +15,7 @@ func HandleArgs(args []string) {
 	fontType := "standard"
 
 	if strings.HasPrefix(args[0], "--output=") && strings.Index(args[0], "--output=") == 0 {
-		outputFile = strings.ToLower(strings.TrimPrefix(args[0], "--output="))
+		outputFile = strings.TrimPrefix(args[0], "--output=")
 
 		if !strings.HasSuffix(outputFile, ".txt") {
 			outputFile += ".txt"
@@ -48,7 +48,7 @@ func HandleArgs(args []string) {
 		log.Fatal("\n\nUsage: go run . [OPTION] [STRING] [BANNER]\n\nEX: go run . --output=<fileName.txt> something standard")
 	}
 
-	if outputFile == "standard.txt" || outputFile == "shadow.txt" || outputFile == "thinkertoy.txt" {
+	if strings.ToLower(outputFile) == "standard.txt" || strings.ToLower(outputFile) == "shadow.txt" || strings.ToLower(outputFile) == "thinkertoy.txt" {
 		log.Fatal("Error: cannot overwrite font files")
 	}
 
